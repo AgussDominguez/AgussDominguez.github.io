@@ -110,3 +110,25 @@
     else if (media.addListener) media.addListener(onChange);
   }
 })();
+
+// Project media viewer: the video plays once when visible; tabs switch to screenshots or replay.
+document.querySelectorAll('[data-viewer]').forEach((viewer) => {
+  const slides = [...viewer.querySelector('.viewer__stage').children];
+  const tabs = [...viewer.querySelectorAll('.viewer__tab')];
+  const video = viewer.querySelector('video');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let seen = false;
+  tabs.forEach((tab, i) => tab.addEventListener('click', () => {
+    slides.forEach((s, n) => { s.hidden = n !== i; });
+    tabs.forEach((t, n) => t.setAttribute('aria-pressed', String(n === i)));
+    if (!video) return;
+    if (slides[i] === video) { video.currentTime = 0; video.play().catch(() => {}); } else video.pause();
+  }));
+  if (!video || calm || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(([e]) => {
+    if (video.hidden) return;
+    if (!e.isIntersecting) video.pause();
+    else if (!seen) { seen = true; video.play().catch(() => {}); }
+    else if (!video.ended) video.play().catch(() => {});
+  }, { threshold: 0.5 }).observe(viewer);
+});

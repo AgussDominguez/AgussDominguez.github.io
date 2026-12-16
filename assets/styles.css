@@ -362,3 +362,28 @@ button.button { font-family: inherit; font-size: inherit; line-height: inherit; 
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .button:hover, .button:active, a.link:hover, a.link:active, .mode-toggle:hover, .mode-toggle:active, .project__card:hover { transform: none; }
 }
+
+.projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; }
+.project--media { grid-column: 1 / -1; }
+.project--media .project__card { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); padding: 0; gap: 0; overflow: hidden; }
+.project--media .project__card:hover { transform: none; }
+.project--media:nth-child(even) .viewer { order: 2; border-right: 0; border-left: 2px solid currentColor; }
+.project--media .project__body { justify-content: center; padding: clamp(1.5rem, 4vw, 3.5rem); gap: 1.25rem; }
+.project--media .project__name { font-size: clamp(2rem, 4vw, 3rem); line-height: 1; }
+.project--media .project__desc { font-size: 1.125rem; max-width: 32rem; }
+.project--media .project__links { margin-top: .5rem; }
+.project__body { display: flex; flex-direction: column; gap: .85rem; min-width: 0; }
+.viewer { display: flex; flex-direction: column; align-items: center; gap: 1rem; padding: 2rem 1rem 1.25rem; background: color-mix(in srgb, var(--viewer-tint, #0099ff) 16%, transparent); border-right: 2px solid currentColor; }
+.viewer__stage { width: 100%; max-width: 15.5rem; aspect-ratio: 39 / 70; border: 3px solid #111; border-radius: 1.6rem; overflow: hidden; background: #fff; box-shadow: 8px 8px 0 #111; }
+.viewer__stage > * { display: block; width: 100%; height: 100%; object-fit: cover; }
+.viewer__stage > [hidden] { display: none; }
+.viewer__tabs { display: flex; gap: .5rem; flex-wrap: wrap; justify-content: center; }
+.viewer__tab { min-width: 2.75rem; min-height: 2.75rem; padding: 0 .9rem; font: inherit; font-weight: 800; cursor: pointer; background: #fff; color: #111; border: 2px solid #111; border-radius: .4rem; }
+.viewer__tab[aria-pressed="true"] { background: #111; color: #fff; }
+.viewer__tab:focus-visible { outline: 3px solid #0099ff; outline-offset: 2px; }
+@media (max-width: 48rem) {
+  .projects { grid-template-columns: minmax(0, 1fr); }
+  .project--media .project__card { grid-template-columns: minmax(0, 1fr); }
+  .project--media:nth-child(even) .viewer { order: 0; border-left: 0; }
+  .project--media .viewer { border-right: 0; border-bottom: 2px solid currentColor; }
+}
