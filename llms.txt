@@ -1,0 +1,38 @@
+# Agustin Dominguez
+
+> Full Stack Engineer building web and mobile products with React, Next.js and Supabase
+
+I'm a Full Stack Engineer with 5+ years building web and mobile products with React, Next.js, TypeScript and React Native. I use AI-assisted development (Spec-Driven Development with Claude) to ship features end to end without cutting quality.
+
+I run three multitenant SaaS products of my own, built with Next.js and Supabase and used by real clients. I also built a 24/7 multi-agent system in Python that automates the repetitive work of a 5-person retail audit team.
+
+Before that, I led a React Native team at Rankmi, shipping white-label apps to the App Store, Play Store and Huawei AppGallery. At Zebrands, a "bug master" rotation I introduced took bug resolution from around 15% to over 80%.
+
+## Experience
+
+- Fullstack AI Developer, Mangoo Dev (2026 - Present)
+- Software Developer, Zebrands (2024 - 2026)
+- Lead Software Developer, Rankmi (2021 - 2024)
+- Software Developer, Midas Consultores (2021)
+- Fullstack Developer, Reanswer (2021)
+
+## Projects
+
+- [Tactik](https://somostactik.com): Installable web app (PWA) for padel classes, teachers and bookings. I designed, built and run it solo, with real clients.
+- [GastroFlow](https://gastroflow.click): Installable web app (PWA) for reservations and access management, with real clients.
+- [Chinchin](https://chinchin.click): Interactive digital invitations for weddings, sweet fifteens and baby showers, ready to share on WhatsApp.
+- Multi-agent operations system: A 24/7 system in Python that automates the repetitive work of a 5-person retail audit team. The first agents run in production, tested with pytest.
+- Facial recognition check-in: Check-in with gesture validation, built to stop check-in fraud: people arriving late but clocking in earlier, or showing a phone or a photo.
+
+## Stack
+
+Next.js, React, TypeScript, React Native, Supabase, Node.js, Python, PostgreSQL, Playwright, Claude
+
+## Links
+
+- English: https://agussdominguez.github.io/
+- Español: https://agussdominguez.github.io/es/
+- Email: gusdomdominguez@gmail.com
+- LinkedIn: https://www.linkedin.com/in/gusdomdominguez
+- GitHub: https://github.com/AgussDominguez
+- Download CV (en): https://agussdominguez.github.io/cv-agustin-dominguez-en.pdf
