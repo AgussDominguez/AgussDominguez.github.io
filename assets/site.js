@@ -132,3 +132,49 @@ document.querySelectorAll('[data-viewer]').forEach((viewer) => {
     else if (!video.ended) video.play().catch(() => {});
   }, { threshold: 0.5 }).observe(viewer);
 });
+
+// Recommendations carousel: arrows plus "read more" for long quotes. Quotes stay verbatim.
+document.querySelectorAll('.quotes').forEach((track) => {
+  const es = document.documentElement.lang.startsWith('es');
+  const cards = [...track.children];
+  cards.forEach((card) => {
+    const text = card.querySelector('.quote__text');
+    if (!text || text.textContent.trim().length < 320) return;
+    card.classList.add('is-clamped');
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'quote__more';
+    const label = () => { const c = card.classList.contains('is-clamped'); more.textContent = c ? (es ? 'Leer más' : 'Read more') : (es ? 'Leer menos' : 'Read less'); more.setAttribute('aria-expanded', String(!c)); };
+    more.addEventListener('click', () => { card.classList.toggle('is-clamped'); label(); });
+    label();
+    text.after(more);
+  });
+  const nav = document.createElement('div');
+  nav.className = 'carousel__nav';
+  const [prev, next] = [[-1, '←', es ? 'Anterior' : 'Previous'], [1, '→', es ? 'Siguiente' : 'Next']].map(([dir, sign, aria]) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'carousel__btn'; b.textContent = sign; b.setAttribute('aria-label', aria);
+    b.addEventListener('click', () => track.scrollBy({ left: dir * (cards[0].offsetWidth + 20), behavior: 'smooth' }));
+    nav.append(b);
+    return b;
+  });
+  track.after(nav);
+  const sync = () => { prev.disabled = track.scrollLeft < 8; next.disabled = track.scrollLeft > track.scrollWidth - track.clientWidth - 8; };
+  track.addEventListener('scroll', sync, { passive: true });
+  addEventListener('resize', sync);
+  sync();
+});
+
+// One-time scroll reveal. Content is visible without JS and with reduced motion.
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const io = new IntersectionObserver((entries) => {
+    entries.filter((e) => e.isIntersecting).forEach((e, i) => {
+      const el = e.target;
+      el.style.setProperty('--delay', `${Math.min(i, 5) * 50}ms`);
+      el.classList.add('is-in');
+      io.unobserve(el);
+      el.addEventListener('transitionend', () => { el.classList.remove('reveal', 'is-in'); el.style.removeProperty('--delay'); }, { once: true });
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.section__head, .prose, .fact, .xp > *, .project, .stack__item, .skills__group, .edu__item, .quotes, .contact').forEach((el) => { el.classList.add('reveal'); io.observe(el); });
+}
